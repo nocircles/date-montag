@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f8f4eb">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<title>date montag?</title>
+<title>date this week 🥳</title>
 <style>
 :root{color-scheme:light;--bg:#f8f4eb;--ink:#25231f;--wine:#8c393c;--muted:#746d63;--line:#d9d1c4;--paper:#fffcf6}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) max(23px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(23px,env(safe-area-inset-left))}
@@ -19,13 +19,13 @@ button,input,a{font:inherit;-webkit-tap-highlight-color:transparent}button{curso
 .actions{display:grid;gap:9px;margin-top:28px}.primary,.back{width:100%;min-height:56px;border-radius:12px;font-size:16px;font-weight:600;padding:12px;transition:background .18s}
 .primary{background:var(--wine);color:#fff;border:1px solid var(--wine)}.primary:hover{background:#702c2e}.back{border:1px solid var(--line);background:transparent}.back:hover{background:#eee7dc}
 fieldset{padding:0;border:0;margin:25px 0 0}legend,.field-label{display:block;font-size:14px;font-weight:650;margin-bottom:10px}.slots{display:flex;flex-wrap:wrap;gap:9px}.slot{position:relative;flex:1;min-width:85px}.slot input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.slot span{min-height:50px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-weight:550}.slot input:checked+span{border-color:var(--wine);background:#f1ded8;color:var(--wine)}.slot input:focus-visible+span{outline:3px solid #b96c6b;outline-offset:3px}
-.email-row{margin-top:25px}input[type=email]{width:100%;min-height:56px;border:1px solid var(--line);background:var(--paper);padding:0 14px;border-radius:10px;font-size:16px;color:var(--ink)}.small{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}.notice{margin-top:14px;border-left:3px solid var(--wine);padding:5px 10px;color:var(--muted);font-size:13px;line-height:1.5}.notice[hidden],section[hidden]{display:none!important}.error{color:#822729;margin-top:12px;font-size:14px;line-height:1.45}.success-mark{font-family:Georgia,serif;color:var(--wine);font-size:3rem;line-height:1;margin-bottom:14px}.screen{animation:enter .28s ease-out both}@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.day{min-width:0}.day span{min-height:54px;flex-direction:column;gap:3px;font-size:15px}.day small{font-size:12px;color:var(--muted);font-weight:400}.slot input:disabled+span{opacity:.45}.primary.download{display:flex;align-items:center;justify-content:center;text-decoration:none;touch-action:manipulation}.primary:disabled{opacity:.48;cursor:not-allowed}.slots[hidden]{display:none}.notice{margin-top:14px;border-left:3px solid var(--wine);padding:5px 10px;color:var(--muted);font-size:13px;line-height:1.5}.notice[hidden],section[hidden]{display:none!important}.error{color:#822729;margin-top:12px;font-size:14px;line-height:1.45}.screen{animation:enter .28s ease-out both}@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
 <section id="start" class="screen">
-  <h1 tabindex="-1">date montag?</h1>
+  <h1 tabindex="-1">date this week 🥳</h1>
   <p class="sub">choose your vibe:</p>
   <div class="options">
     <button class="choice" type="button" data-choice="bougie">bougie <span class="arrow" aria-hidden="true">→</span></button>
@@ -50,35 +50,39 @@ fieldset{padding:0;border:0;margin:25px 0 0}legend,.field-label{display:block;fo
     <input type="hidden" name="token" id="token-input">
     <input type="hidden" name="venue" id="venue-input">
     <fieldset>
+      <legend>day</legend>
+      <div class="days" id="days"></div>
+    </fieldset>
+    <fieldset>
       <legend>time</legend>
       <div class="slots" id="slots"></div>
+      <p id="time-prompt" class="sub">choose a day first</p>
     </fieldset>
-    <div class="email-row">
-      <label class="field-label" for="email">email</label>
-      <input id="email" name="email" type="email" required autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="you@example.com">
-    </div>
-    <p id="demo-notice" class="notice" hidden>Preview mode — no real invitation will be sent.</p>
+    <p id="demo-notice" class="notice" hidden>Preview mode — the calendar file will download, but the organizer will not be notified.</p>
     <p id="form-error" class="error" role="alert" hidden></p>
     <div class="actions">
-      <button class="primary" id="submit" type="submit">send me an invite</button>
+      <button class="primary" id="submit" type="submit">confirm</button>
       <button class="back" data-back type="button">go back</button>
     </div>
   </form>
 </section>
-<section id="demo-success" class="screen" hidden>
-  <div class="success-mark" aria-hidden="true">♡</div>
-  <h2 tabindex="-1">it's a date!</h2>
-  <p class="sub" id="demo-summary"></p>
-  <p class="notice">Preview only — no calendar invitation was sent.</p>
-  <div class="actions"><button class="back" id="restart" type="button">start again</button></div>
+<section id="success" class="screen" hidden>
+  <h2 tabindex="-1">bis dann 😉</h2>
+  <div class="actions">
+    <a class="primary download" id="download" download="date-this-week.ics">download calendar invite (.ics)</a>
+  </div>
 </section>
 <noscript>Please enable JavaScript to use this invitation.</noscript>
 </main>
 <script>
-/* OWNER SETTINGS — keep the date, venue IDs and slot IDs in sync with apps-script/Code.gs. */
+/* OWNER SETTINGS — set endpoint only if you want the optional organizer backend.
+   Dates and time slots must match Code.gs when that backend is enabled. */
 const CONFIG = {
+  notifyOrganizer: true,
   endpoint: "https://script.google.com/macros/s/AKfycbzoMxT7YF3elxPo6-q6QPrK27eeafUrCocGhNcteidm0aEYpxqPsmz-sXYnhuq5sXrR/exec", // paste your deployed Apps Script URL ending in /exec
-  dateLabel: "Monday, 28 December",
+  dates: ["2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03"],
+  offset: "+01:00", // Zürich winter time for these exact dates
+  durationMinutes: 120,
   slots: [
     {id:"1800",label:"18:00"},
     {id:"1900",label:"19:00"},
@@ -91,16 +95,71 @@ const CONFIG = {
   }
 };
 const $ = id => document.getElementById(id);
-const screens = ["start","reveal","details","demo-success"];
+const screens = ["start","reveal","details","success"];
 const inviteToken = new URLSearchParams(location.hash.slice(1)).get("invite") || "";
-const demoMode = !CONFIG.endpoint && !inviteToken;
-let current = {screen:"start",venue:null};
-let emailValue = "";
+const demoMode = CONFIG.notifyOrganizer && !CONFIG.endpoint && !inviteToken;
+let current = {screen:"start",venue:null,day:"",slot:""};
+let dayValue = "";
 let timeValue = "";
-
+let downloadUrl = "";
+let calendarUid = "";
+const weekdayFmt = new Intl.DateTimeFormat("en-GB",{weekday:"long",timeZone:"UTC"});
+const dateFmt = new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+function dateObject(day){return new Date(day+"T12:00:00Z")}
+function startDate(day,slot){return new Date(day+"T"+slot.slice(0,2)+":"+slot.slice(2)+":00"+CONFIG.offset)}
+function openSlots(day){return CONFIG.slots.filter(s=>startDate(day,s.id).getTime()>Date.now())}
+function validChoice(day,slot){return CONFIG.dates.includes(day)&&openSlots(day).some(s=>s.id===slot)}
+function icsEscape(s){return String(s).replaceAll("\\","\\\\").replace(/\r?\n/g,"\\n").replaceAll(",","\\,").replaceAll(";","\\;")}
+function icsStamp(d){return d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"")}
+function foldIcs(line){
+  const encoder=new TextEncoder();let chunks=[],chunk="",size=0;
+  for(const c of line){const n=encoder.encode(c).length;if(size+n>75){chunks.push(chunk);chunk=" ";size=1}chunk+=c;size+=n}
+  chunks.push(chunk);return chunks.join("\r\n");
+}
+function createIcs(venue,day,slot,uid,stamp=new Date()){
+  const start=startDate(day,slot),end=new Date(start.getTime()+CONFIG.durationMinutes*60000);
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Date this week//Invitation//EN","CALSCALE:GREGORIAN","BEGIN:VEVENT",
+    "UID:"+uid,"DTSTAMP:"+icsStamp(stamp),"DTSTART:"+icsStamp(start),"DTEND:"+icsStamp(end),
+    "SUMMARY:"+icsEscape("intro to tax fraud"),"LOCATION:"+icsEscape(venue.name+", "+venue.address+", Switzerland"),
+    "DESCRIPTION:"+icsEscape(venue.map),"STATUS:CONFIRMED","END:VEVENT","END:VCALENDAR"].map(foldIcs).join("\r\n")+"\r\n";
+}
+function setDownload(state){
+  if(downloadUrl)URL.revokeObjectURL(downloadUrl);
+  const ics=createIcs(CONFIG.venues[state.venue],state.day,state.slot,state.uid);
+  downloadUrl=URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"}));
+  $("download").href=downloadUrl;
+}
+function renderTimes(){
+  const times=CONFIG.dates.includes(dayValue)?openSlots(dayValue):[];
+  if(!times.some(s=>s.id===timeValue))timeValue="";
+  $("time-prompt").hidden=times.length>0;
+  $("time-prompt").textContent=dayValue?"no times left for this day":"choose a day first";
+  $("slots").hidden=times.length===0;
+  $("slots").replaceChildren(...times.map(s=>{
+    const label=document.createElement("label");label.className="slot";
+    const input=document.createElement("input");input.type="radio";input.name="slot";input.value=s.id;input.required=true;input.checked=timeValue===s.id;
+    input.addEventListener("change",()=>{timeValue=s.id;$("submit").disabled=!validChoice(dayValue,timeValue)});
+    const span=document.createElement("span");span.textContent=s.label;label.append(input,span);return label;
+  }));
+  $("submit").disabled=!validChoice(dayValue,timeValue);
+}
+function renderDays(){
+  const dates=CONFIG.dates.filter(d=>openSlots(d).length>0);
+  if(!dates.includes(dayValue)){dayValue="";timeValue=""}
+  $("days").replaceChildren(...dates.map(day=>{
+    const label=document.createElement("label");label.className="slot day";
+    const input=document.createElement("input");input.type="radio";input.name="day";input.value=day;input.required=true;input.checked=dayValue===day;
+    input.addEventListener("change",()=>{dayValue=day;timeValue="";renderTimes()});
+    const span=document.createElement("span"),date=document.createElement("small");
+    span.append(document.createTextNode(weekdayFmt.format(dateObject(day))));date.textContent=dateFmt.format(dateObject(day));span.append(date);
+    label.append(input,span);return label;
+  }));
+  if(!dates.length){const p=document.createElement("p");p.textContent="no dates left this week";$("days").append(p)}
+  renderTimes();
+}
 function render(state,focus=true){
   const v=CONFIG.venues[state.venue];
-  if(!screens.includes(state.screen) || (state.screen!=="start"&&!v)) state={screen:"start",venue:null};
+  if(!screens.includes(state.screen)||(state.screen!=="start"&&!v))state={screen:"start",venue:null};
   current=state;
   const venue=CONFIG.venues[state.venue];
   screens.forEach(id=>{$(id).hidden=id!==state.screen});
@@ -111,33 +170,20 @@ function render(state,focus=true){
     $("map-link").href=venue.map;
   }
   if(state.screen==="details"){
-    $("details-summary").textContent=venue.name+" · "+CONFIG.dateLabel;
+    $("details-summary").textContent=venue.name;
     $("venue-input").value=state.venue;
     $("token-input").value=inviteToken;
-    $("email").value=emailValue;
     $("demo-notice").hidden=!demoMode;
     $("form-error").hidden=true;
-    $("submit").disabled=false;
-    $("submit").textContent="send me an invite";
-    $("slots").replaceChildren(...CONFIG.slots.map(s=>{
-      const label=document.createElement("label");label.className="slot";
-      const input=document.createElement("input");input.type="radio";input.name="slot";input.value=s.id;input.required=true;
-      input.checked=timeValue===s.id || (CONFIG.slots.length===1);
-      input.addEventListener("change",()=>{timeValue=s.id});
-      const text=document.createElement("span");text.textContent=s.label;
-      label.append(input,text);return label;
-    }));
-    if(CONFIG.endpoint) $("booking").action=CONFIG.endpoint;
+    $("submit").textContent="confirm";
+    if(CONFIG.endpoint)$("booking").action=CONFIG.endpoint;
+    renderDays();
   }
-  if(state.screen==="demo-success"){
-    const slot=CONFIG.slots.find(s=>s.id===timeValue);
-    $("demo-summary").textContent=venue.name+" · "+CONFIG.dateLabel+(slot?" at "+slot.label:"");
-  }
+  if(state.screen==="success")setDownload(state);
   if(focus){$(state.screen).querySelector("h1,h2").focus({preventScroll:true});window.scrollTo(0,0)}
 }
-function go(screen,venue=current.venue){
-  const next={screen,venue};
-  // New history entry without exposing the invite token to the server.
+function go(screen,venue=current.venue,extras={}){
+  const next={screen,venue,...extras};
   history.pushState(next,"",location.href);render(next);
 }
 history.replaceState(current,"",location.href);
@@ -145,20 +191,22 @@ window.addEventListener("popstate",e=>render(e.state||{screen:"start",venue:null
 document.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>go("reveal",b.dataset.choice)));
 $("confirm").addEventListener("click",()=>go("details"));
 document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>history.back()));
-$("email").addEventListener("input",()=>{emailValue=$("email").value});
-$("restart").addEventListener("click",()=>{emailValue="";timeValue="";go("start",null)});
 $("booking").addEventListener("submit",e=>{
-  emailValue=$("email").value.trim();
-  timeValue=new FormData($("booking")).get("slot")||"";
-  if(demoMode){e.preventDefault();go("demo-success");return}
+  const fields=new FormData($("booking"));
+  dayValue=String(fields.get("day")||"");timeValue=String(fields.get("slot")||"");
+  if(!validChoice(dayValue,timeValue)){e.preventDefault();$("form-error").textContent="Please choose an available day and time."; $("form-error").hidden=false;renderDays();return}
+  if(!CONFIG.notifyOrganizer||demoMode){
+    e.preventDefault();
+    calendarUid=(typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2))+"@date-this-week";
+    go("success",current.venue,{day:dayValue,slot:timeValue,uid:calendarUid});return;
+  }
   if(!inviteToken||!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(CONFIG.endpoint)){
     e.preventDefault();$("form-error").textContent="This invitation link isn't set up yet. Please ask me for the correct link."; $("form-error").hidden=false;return;
   }
-  $("submit").disabled=true;
-  $("submit").textContent="sending…";
-  // Native HTTPS form POST avoids cross-origin fetch/CORS issues.
+  $("submit").disabled=true;$("submit").textContent="confirming…";
+  // Native form POST; the deployed backend serves the final download page.
 });
-window.addEventListener("pageshow",()=>{$("submit").disabled=false;$("submit").textContent="send me an invite"});
+window.addEventListener("pageshow",()=>{if(current.screen==="details"){$("submit").textContent="confirm";renderDays()}});
 render(current,false);
 </script>
 </body>
